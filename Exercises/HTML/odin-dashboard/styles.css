@@ -81,6 +81,9 @@ h1, h2, h3, h4, h5, h6 {
     filter: brightness(0) invert(1);
 }
 
+.fill-black{
+    filter: brightness(0);
+}
 .sidebar-header-icon{
     height: 60px;
     width: 60px;
@@ -228,7 +231,8 @@ ul .sidebar-item:hover{
 .main-content{
     display: grid;
     grid-template-columns: 3fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
     margin: 2rem 1rem;
     column-gap: 1rem;
     height: 100vh;
@@ -237,6 +241,7 @@ ul .sidebar-item:hover{
 .main-content h2{
     font-weight: 600;
     font-size: 24px;
+    margin-bottom: 10px;
 }
 
 .card-section{
@@ -257,14 +262,45 @@ ul .sidebar-item:hover{
 .card-container{
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(autofit, 200px);
+    grid-template-columns: repeat(auto-fit, 400px);
 }
 
 .card{
     background-color: white;
     box-shadow: 2px 2px 2px #C0C0c0;
-    border-radius: 10px;
-    height: 150px;
-    width: 200px;
+    border-radius: 12px;
+    display: flex;
+    padding: 2rem 1rem;
+    flex-direction: column;
 }
+
+.card.stripe{
+    height: 300px;
+    width: 400px;
+    margin: 0;
+    border-left: 10px solid var(--stipe);
+}
+
+.card.side{
+    width: 100%;
+    min-height: 15rem;
+    display: flex;
+}
+
+.side h2{
+    font-size: 1rem;
+}
+
+.card p{
+    font-size: 1.25rem;
+    color: darkgray; 
+    flex-grow: 1;
+}
+
+.card-actions{
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
 
