@@ -25,11 +25,29 @@ book.prototype.getId = function(){
     return this.id;
 }
 
-function addBookToLibrary(title, author, pages){
-    const id = crypto.randomUUID;
-    while (bookIds.includes(id)){
-        id = crypto.randomUUID;
+function updateTable(){
+
+    const table = document.querySelector("table");
+
+    for (const book of myLibrary){
+        const row = table.insertRow(-1);
+
+        row.insertCell(0).textContent = book.title;
+        row.insertCell(1).textContent = book.author;
+        row.insertCell(2).textContent = book.pages;
+        row.insertCell(3).textContent = (book.read) ? "Yes" : "No";
     }
-    const book = book(title, author, pages, id);
-    myLibrary.push(book);
 }
+
+function addBookToLibrary(title, author, pages){
+    let id = crypto.randomUUID();
+    while (bookIds.includes(id)){
+        id = crypto.randomUUID();
+    }
+    const b = new book(title, author, pages, id);
+    myLibrary.push(b);
+
+    updateTable();
+}
+
+addBookToLibrary("Nothing", "Nothing", 12);
