@@ -58,6 +58,7 @@ body{
     width: 100vw;
     flex-direction: column;
     align-items: center;
+  gap: 10px;
 }
 
 table{
@@ -71,3 +72,13 @@ table td{
   text-align: center;
 }
 
+button.add-books{
+  border: none;
+  border-radius: 10px;
+  background-color: limegreen;
+  padding: 10px;
+}
+
+button.add-books:hover{
+  background-color: green;
+}
