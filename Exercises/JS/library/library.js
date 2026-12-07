@@ -1,7 +1,7 @@
-const myLibrary= [];
+let myLibrary= [];
 const bookIds= [];
 
-function book( title, author, pages, id){
+function book( title, author, pages){
     if(!new.target){
         throw Error("Must add an 'new' before this book instance");
     };
@@ -9,7 +9,6 @@ function book( title, author, pages, id){
     this.author = author;
     this.pages = pages;
     this.read = false;
-    this.id = id;
     
     this.info = function(){
         let status = this.read? "has been read": "not read yet";
@@ -27,15 +26,43 @@ book.prototype.getId = function(){
 
 function updateTable(){
 
-    const table = document.querySelector("table");
+    const table = document.getElementById("lib_books");
+    table.replaceChildren();
 
-    for (const book of myLibrary){
+    for (const entries of myLibrary){
         const row = table.insertRow(-1);
 
-        row.insertCell(0).textContent = book.title;
-        row.insertCell(1).textContent = book.author;
-        row.insertCell(2).textContent = book.pages;
-        row.insertCell(3).textContent = (book.read) ? "Yes" : "No";
+        row.insertCell(0).textContent = entries.book.title;
+        row.insertCell(1).textContent = entries.book.author;
+        row.insertCell(2).textContent = entries.book.pages;
+        row.insertCell(3).textContent = (entries.book.read) ? "Yes" : "No";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.style.backgroundColor = "red";
+        button.style.border = "none";
+        button.padding = "6px";
+
+        button.addEventListener("mouseover", function(){
+            button.style.backgroundColor = "pink";
+        });
+
+        button.addEventListener("mouseout", function(){
+            button.style.backgroundColor = "red";
+        });
+
+        const img = document.createElement("img");
+        img.src = "media/bin.svg";
+        img.height = 24;
+        img.width = 24;
+        button.append(img);
+        row.insertCell(4).appendChild(button);
+
+        button.addEventListener("click", function(){
+            myLibrary = myLibrary.filter( 
+            item => item.book_id !== entries.book_id);
+            updateTable();
+        });
     }
 }
 
@@ -44,8 +71,8 @@ function addBookToLibrary(title, author, pages){
     while (bookIds.includes(id)){
         id = crypto.randomUUID();
     }
-    const b = new book(title, author, pages, id);
-    myLibrary.push(b);
+    const b = new book(title, author, pages);
+    myLibrary.push({book_id: id, book: b});
 
     updateTable();
 }
