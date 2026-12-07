@@ -8,6 +8,20 @@ openBtn.addEventListener("click", () =>{
     dialog.showModal();
 });
 
+const form = document.getElementById("book-form");
+form.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+    const formData = new FormData(form);
+    addBookToLibrary(formData.get('title'),
+    formData.get('author'),
+    formData.get('pages')
+    );
+
+    dialog.close();
+
+});
+
 function book( title, author, pages){
     if(!new.target){
         throw Error("Must add an 'new' before this book instance");
