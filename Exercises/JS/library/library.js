@@ -37,7 +37,7 @@ function book( title, author, pages){
     };
 
     this.toggleRead = function(){
-        this.read = (this.read) ? true : false;
+        this.read = (!this.read) ? true : false;
     }
 }
 
@@ -56,13 +56,13 @@ function updateTable(){
         row.insertCell(0).textContent = entries.book.title;
         row.insertCell(1).textContent = entries.book.author;
         row.insertCell(2).textContent = entries.book.pages;
-        row.insertCell(3).textContent = (entries.book.read) ? "Yes" : "No";
+        row.insertCell(3).textContent = (entries.book.read) ? "read" : "pending";
 
         const button = document.createElement("button");
         button.type = "button";
         button.style.backgroundColor = "red";
         button.style.border = "none";
-        button.padding = "6px";
+        button.style.padding = "6px";
 
         button.addEventListener("mouseover", function(){
             button.style.backgroundColor = "pink";
@@ -84,6 +84,32 @@ function updateTable(){
             item => item.book_id !== entries.book_id);
             updateTable();
         });
+
+        const toggleBtn= document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.style.backgroundColor = "yellow";
+        toggleBtn.style.border = "none";
+        toggleBtn.style.padding = "6px";
+
+        toggleBtn.addEventListener("mouseover", function(){
+            toggleBtn.style.backgroundColor = "green";
+        });
+
+        toggleBtn.addEventListener("mouseout", function(){
+            toggleBtn.style.backgroundColor = "yellow";
+        });
+
+        const tgimg = document.createElement("img");
+        tgimg.src = "media/switch.svg";
+        tgimg.height = 24;
+        tgimg.width = 24;
+        toggleBtn.append(tgimg);
+        row.insertCell(5).appendChild(toggleBtn);
+
+        toggleBtn.addEventListener("click", () => {
+                entries.book.toggleRead();
+                updateTable();
+            });
     }
 }
 
@@ -98,4 +124,3 @@ function addBookToLibrary(title, author, pages){
     updateTable();
 }
 
-addBookToLibrary("Nothing", "Nothing", 12);
