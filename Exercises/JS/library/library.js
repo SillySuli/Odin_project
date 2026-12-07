@@ -1,6 +1,13 @@
 let myLibrary= [];
 const bookIds= [];
 
+const openBtn = document.getElementById("openBtn");
+const dialog = document.getElementById("book-dialog");
+
+openBtn.addEventListener("click", () =>{
+    dialog.showModal();
+});
+
 function book( title, author, pages){
     if(!new.target){
         throw Error("Must add an 'new' before this book instance");

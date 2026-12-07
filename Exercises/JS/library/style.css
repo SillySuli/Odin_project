@@ -82,3 +82,9 @@ button.add-books{
 button.add-books:hover{
   background-color: green;
 }
+
+.form-cluster{
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0;
+}
