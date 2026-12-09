@@ -1,3 +1,5 @@
+const CROSS = "X"
+const KNOT = "O";
 function gameBoard(){
     const board = [];
 
@@ -8,15 +10,14 @@ function gameBoard(){
         for ( let j = 0; j < 3; j++){
             row.push(null);
         }
-        board.push(row);
-    }
+        board.push(row); }
 
     function getBoard(){
         console.log(board);
         return board;
     }
 
-    function placeMark( sign ){
+    function placeMark( x, y, sign ){
         if (board[x][y] !== null) return false;
         board[x][y] = sign;
         return true;
@@ -42,6 +43,7 @@ function createPlayer( n, s){
 
 const gameEngine = (() =>{
     let board = gameBoard();
+    board.placeMark(1, 1, CROSS);
 
     function resetBoard(){
         board = gameBoard();
@@ -57,11 +59,12 @@ const gameEngine = (() =>{
             [[0,0],[1,1],[2,2]], [[0,2],[1,1],[2,0]],                       // diagonals
         ];
 
-            return lines.some(line => line.every(([r, c]) => b[r][c] === sign));
+        return lines.some(line => line.every(([r, c]) => b[r][c] === sign));
 
     }
 
     function draw(){
+        const b = board.getBoard();
         const grid = document.querySelector(".board");
         grid.replaceChildren();
 
@@ -70,7 +73,11 @@ const gameEngine = (() =>{
 
                 const block = document.createElement("div");
                 block.classList.add("block");
-                block.classList.add("null");
+                if (b[i][j] == null){
+                    block.classList.add("null");
+                } else {
+                    block.textContent= b[i][j];
+                }
                 grid.appendChild(block);
             }
         }
