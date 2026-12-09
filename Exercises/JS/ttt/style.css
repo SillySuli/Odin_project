@@ -79,11 +79,25 @@ h1{
 .board{
   display: grid;
   background: whitesmoke;
-  grid-template-rows: repeat(3, 1fr);
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr ); 
   gap: 5px;
   padding: 5px;
   border: solid 1px black;
-  height: 640px;
-  width: 640px;
+  height: 620px;
+  width: 620px;
+}
+
+.block{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.block.null{
+  background-color: black;
+}
+
+.block.null:hover{
+  background-color: yellowgreen;
 }

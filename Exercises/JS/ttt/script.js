@@ -16,23 +16,13 @@ function gameBoard(){
         return board;
     }
 
-    function placeX( x , y ){
-        if (board[x][y] != null){
-            return false;
-        }
-        board[x][y] = "X";
+    function placeMark( sign ){
+        if (board[x][y] !== null) return false;
+        board[x][y] = sign;
         return true;
     }
 
-    function placeO( x , y ){
-        if (board[x][y] != null){
-            return false;
-        }
-        board[x][y] = "O";
-        return true;
-    }
-
-    return {getBoard, placeX, placeO};
+    return {getBoard, placeMark};
 };
 
 function createPlayer( n, s){
@@ -53,50 +43,41 @@ function createPlayer( n, s){
 const gameEngine = (() =>{
     let board = gameBoard();
 
+    function resetBoard(){
+        board = gameBoard();
+    }
+
     // checks if a player has won game
     function checkStatus( sign ){
-        const boardState = board.getBoard();
+        const b= board.getBoard();
 
-        // checking rows
-        for ( let i = 0; i < 3; i++){
-            if( sign == boardState[i][0] &&
-                sign ==  boardState[i][1] &&
-                sign== boardState[i][2]){
-                console.log("winner");
-                return true
-            }
-        }
+        const lines = [
+            [[0,0],[0,1],[0,2]], [[1,0],[1,1],[1,2]], [[2,0],[2,1],[2,2]],  // rows
+            [[0,0],[1,0],[2,0]], [[0,1],[1,1],[2,1]], [[0,2],[1,2],[2,2]],  // columns
+            [[0,0],[1,1],[2,2]], [[0,2],[1,1],[2,0]],                       // diagonals
+        ];
 
-        // checking column
-        for ( let i = 0; i < 3; i++){
-            if( sign == boardState[0][i] &&
-                sign ==  boardState[1][i] &&
-                sign== boardState[2][i]){
-                console.log("winner");
-                return true
-            }
-        }
-
-        // Checking Diagonals
-        if( sign == boardState[0][0] &&
-            sign ==  boardState[1][1] &&
-            sign== boardState[2][2]){
-            console.log("winner");
-            return true
-        }
-
-        if( sign == boardState[0][2] &&
-            sign ==  boardState[1][1] &&
-            sign== boardState[2][0]){
-            console.log("winner");
-            return true
-        }
-
-        return false;
+            return lines.some(line => line.every(([r, c]) => b[r][c] === sign));
 
     }
 
-    return { checkStatus};
+    function draw(){
+        const grid = document.querySelector(".board");
+        grid.replaceChildren();
+
+        for ( let i = 0; i < 3; i ++){
+            for ( let j = 0; j < 3; j ++){
+
+                const block = document.createElement("div");
+                block.classList.add("block");
+                block.classList.add("null");
+                grid.appendChild(block);
+            }
+        }
+    }
+
+    return { resetBoard, checkStatus, draw };
 })();
 
-gameEngine.checkStatus("X");
+gameEngine.draw();
+
