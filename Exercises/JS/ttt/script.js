@@ -13,11 +13,11 @@ function gameBoard(){
         board.push(row); }
 
     function getBoard(){
-        console.log(board);
         return board;
     }
 
     function placeMark( x, y, sign ){
+        console.log(board, x , y);
         if (board[x][y] !== null) return false;
         board[x][y] = sign;
         return true;
@@ -26,27 +26,18 @@ function gameBoard(){
     return {getBoard, placeMark};
 };
 
-function createPlayer( n, s){
-    const name = n;
-    const sign = s;
-
-    function getName(){
-        return name;
-    }
-
-    function getSign(){
-        return sign;
-    }
-
-    return { getName, getSign };
-}
 
 const gameEngine = (() =>{
     let board = gameBoard();
-    board.placeMark(1, 1, CROSS);
+    let player1 = null;
+    let player2 = null;
+    let numberOfTurns = 9;
 
-    function resetBoard(){
+    function resetGame(){
         board = gameBoard();
+        player1 = null;
+        player2 = null;
+        numberOfTurns = 9;
     }
 
     // checks if a player has won game
@@ -73,6 +64,8 @@ const gameEngine = (() =>{
 
                 const block = document.createElement("div");
                 block.classList.add("block");
+                block.dataset.row = i;
+                block.dataset.column = j;
                 if (b[i][j] == null){
                     block.classList.add("null");
                 } else {
@@ -83,8 +76,55 @@ const gameEngine = (() =>{
         }
     }
 
-    return { resetBoard, checkStatus, draw };
+
+    function playTurn( x, y ){
+        if ( numberOfTurns % 2 ){
+            board.placeMark(x, y, CROSS);
+        } else{
+            board.placeMark(x, y, KNOT);
+        }
+
+        numberOfTurns--;
+
+    }
+    function handleTurn( e ){
+        const block = e.target.closest(".block");
+        if ( !block ) return;
+        playTurn( Number(block.dataset.row), Number(block.dataset.column));;
+        draw();
+    }
+
+    function startGame( n1, n2){
+
+        resetGame();
+        player1 = n1;
+        player2 = n2;
+        draw();
+
+        // get grid
+        const grid = document.querySelector(".board");
+        grid.removeEventListener("click", handleTurn);
+
+        grid.addEventListener("click", handleTurn);
+
+        if( checkStatus(CROSS)){
+        }
+        if ( checkStatus(KNOT)){
+        }
+
+        if ( numberOfTurns == 0 ){
+        }
+
+    }
+    return { startGame };
 })();
 
-gameEngine.draw();
+
+// getting from data and starting / resetting game
+const form = document.getElementById("name-form");
+form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const formData = new FormData(form);
+    gameEngine.startGame(formData.get("player1"), formData.get("player2"));
+});
 
