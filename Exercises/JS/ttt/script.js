@@ -29,14 +29,17 @@ function gameBoard(){
 
 const gameEngine = (() =>{
     let board = gameBoard();
+    const info = document.querySelector(".info");
     let player1 = null;
     let player2 = null;
+    let gameOver = false;
     let numberOfTurns = 9;
 
     function resetGame(){
         board = gameBoard();
         player1 = null;
         player2 = null;
+        gameOver = false;
         numberOfTurns = 9;
     }
 
@@ -88,10 +91,34 @@ const gameEngine = (() =>{
 
     }
     function handleTurn( e ){
+        if (gameOver) return;
         const block = e.target.closest(".block");
         if ( !block ) return;
         playTurn( Number(block.dataset.row), Number(block.dataset.column));;
         draw();
+
+
+        if( checkStatus(CROSS)){
+            if(player1){
+                info.textContent = "${player1} Wins!";
+            } else{
+                info.textContent = "player1 Wins!";
+            }
+            gameOver = true;
+        }
+        if ( checkStatus(KNOT)){
+            if(player2){
+                info.textContent = "${player2} Wins!";
+            } else{
+                info.textContent = "player2 Wins!";
+            }
+            gameOver = true;
+        }
+
+        if ( numberOfTurns < 0 ){
+            info.textContent = "TIE!!!";
+            gameOver = true;
+        }
     }
 
     function startGame( n1, n2){
@@ -106,14 +133,6 @@ const gameEngine = (() =>{
         grid.removeEventListener("click", handleTurn);
 
         grid.addEventListener("click", handleTurn);
-
-        if( checkStatus(CROSS)){
-        }
-        if ( checkStatus(KNOT)){
-        }
-
-        if ( numberOfTurns == 0 ){
-        }
 
     }
     return { startGame };
