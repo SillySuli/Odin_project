@@ -24,10 +24,7 @@ form.addEventListener("submit", (e) => {
 
 class book{
 
-    constructor(){
-        if(!new.target){
-            throw Error("Must add an 'new' before this book instance");
-        };
+    constructor(title, author, pages){
         this.title = title;
         this.author = author;
         this.pages = pages;
@@ -36,16 +33,12 @@ class book{
     
     info(){
         let status = this.read? "has been read": "not read yet";
-        return "${this.title} by ${this.author}, ${this.pages} pages, ${status}."
+        return `${this.title} by ${this.author}, ${this.pages} pages, ${status}.`
     };
 
     toggleRead(){
         this.read = (!this.read) ? true : false;
     }
-}
-
-book.prototype.getId = function(){
-    return this.id;
 }
 
 function updateTable(){
@@ -117,12 +110,8 @@ function updateTable(){
 }
 
 function addBookToLibrary(title, author, pages){
-    let id = crypto.randomUUID();
-    while (bookIds.includes(id)){
-        id = crypto.randomUUID();
-    }
     const b = new book(title, author, pages);
-    myLibrary.push({book_id: id, book: b});
+    myLibrary.push({book_id: crypto.randomUUID, book: b});
 
     updateTable();
 }
